@@ -1,6 +1,6 @@
 # Weihnachtsfest am Roiderhof
 
-Animierte Einladung für das Weihnachtsfest am Freitag, 25. Dezember 2026. Vier Comicfiguren spielen in einem verschneiten Hirschgehege Weihnachtslieder, daneben steht ein Pizzaofen.
+Animierte Einladung für das Weihnachtsfest am Freitag, 25. Dezember 2026, um 15 Uhr. Vier Comicfiguren spielen in einem verschneiten Hirschgehege Weihnachtslieder, daneben steht ein Pizzaofen.
 
 Alles steckt in `index.html`: Markup, CSS, JavaScript, Zeichnungen (SVG aus dem Code) und Klang (Web Audio). Es gibt keinen Build-Schritt, keine Pakete und keine Bild- oder Tondateien. Von außen kommen nur die Google-Schriften „Lilita One“ und „Figtree“; ohne Netz greifen Ersatzschriften.
 
@@ -64,8 +64,7 @@ Ein Klick auf den Pizzaofen lässt viele Pizzen herausfliegen (`pizzaregen()`, `
 
 ## Offen
 
-- Die Uhrzeit fehlt in der Einladung.
-- Der Ort „am Roiderhof“ ist vom Schild übernommen und noch nicht bestätigt; eine Adresse fehlt.
+- Eine genaue Adresse fehlt.
 - Es gibt keinen Absender und keinen Weg, zu- oder abzusagen.
 - Die Melodien sind aus dem Gedächtnis gesetzt und nicht nach Gehör geprüft.
 
