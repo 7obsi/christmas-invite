@@ -44,6 +44,7 @@ h1{font-size:clamp(34px,5vw,56px);text-wrap:balance}
 #play{background:var(--gold);color:#2a1503;border:0;border-radius:999px;min-height:56px;padding:0 28px 0 22px;font-weight:700;font-size:18px;display:flex;align-items:center;gap:12px;cursor:pointer}
 #play svg{width:20px;height:20px;fill:currentColor}
 #play:hover{background:#ffbe45}
+#play.wartet{animation:ruf 1.6s ease-out infinite}@keyframes ruf{from{box-shadow:0 0 0 0 #f0a821cc}to{box-shadow:0 0 0 18px #f0a82100}}
 fieldset{border:0;margin:0;padding:0}
 legend,.lab{font-weight:700;padding:0;margin-bottom:8px;display:block}
 .row{display:flex;flex-wrap:wrap;gap:8px}
@@ -250,7 +251,7 @@ function szene(){
  // Schneewiese mit kleinen Hirschen am Waldrand
  s+='<path d="M0 206Q240 184 520 204T1010 200 1500 204 2000 196V620H0z" fill="url(#feld)"/><path d="M0 330Q380 270 800 330T1500 310 2000 336V620H0z" style="fill:var(--feld2)" opacity=".35"/>';
  s+=hirsch(700,216,{g:.4,frisst:1})+hirsch(1310,216,{g:.42,v:-1,geweih:1})+hirsch(1420,220,{g:.36,v:-1,frisst:1});
- for(const l of LAEUFER)s+=hirsch(-400,l.y,{...l,lauf:1});
+ for(const l of LAEUFER){if(l.y===500)s+=`<g id="pizzabaum">${EL(8,2,100,12,'#23364d','opacity=".22"')}${tanne(0,0,1,1)}</g>`;s+=hirsch(-400,l.y,{...l,lauf:1})} // Pizzabaum steht zwischen den hinteren und dem vorderen Läufer
  // Futterraufe
  s+=`<g transform="translate(262 572)">${EL(0,2,80,8,'#23364d','opacity=".2"')}${ST('M-58-96L0-20L58-96M-58-96L-34 0M58-96L34 0','#6b4526',8)}${P('M-66-100C-50-128-20-118 0-130C24-116 50-126 66-100L6-28H-6Z','#d9b65c')}${ST('M-40-104l14 34M-14-112l8 50M14-114l-6 56M38-106l-16 38M-52-112l-10-12M46-114l12-10M4-124l4-14','#a8842f',3)}${P('M-84-138L0-186L84-138L74-128L0-168L-74-128Z','#7a4f2c')}${P('M-86-140Q-50-172 0-198Q50-172 86-140Q60-146 40-158Q0-176-34-160Q-60-146-86-140Z','#fff')}${ST('M-58-134V-96M58-134V-96','#6b4526',8)}</g>`;
  s+=hirsch(492,574,{g:1.12,geweih:1})+hirsch(1650,574,{g:1,v:-1})+hirsch(1790,580,{g:.74,v:-1,frisst:1})+hirsch(120,578,{g:1,frisst:1})+hirsch(1935,576,{g:1.16,v:-1,geweih:1});
@@ -259,7 +260,7 @@ function szene(){
  s+=latte(494,15)+latte(546,15);for(let x=30;x<2000;x+=118)s+=`<path d="M${x} 462h20V612h-20z" fill="#7a4f2c"/><path d="M${x+13} 462h7V612h-7z" fill="#553519"/><path d="M${x-4} 466q2-16 14-16t14 16q-14 5-28 0z" fill="#fff"/>`;
  // Vorne: Schnee und Christbäume
  s+='<path class="grass" d="M0 604Q250 576 520 602T1000 596 1480 602 2000 590V1000H0z"/><path class="grass2" d="M0 668q220-26 470-4t560 0 500 0 470-6V1000H0z" opacity=".5"/>';
- s+='<path class="grass" d="M560 800Q720 752 900 786T1240 776 1440 800V1000H560z"/>'+tanne(60,668,1.25)+'<g id="baum">'+tanne(395,690,1.1,1)+'</g>'+tanne(1945,668,1.25)+pizzaofen(1458,672,.86);
+ s+='<path class="grass" d="M560 800Q720 752 900 786T1240 776 1440 800V1000H560z"/><g id="baum">'+tanne(60,668,1.25)+'</g>'+tanne(1945,668,1.25)+pizzaofen(1458,672,.86);
  // Lichterkette und Holzschild
  const pt=u=>[-860+u*3720,14+46*(1-(2*((u*3)%1)-1)**2)];let d='M-860 14';for(let i=1;i<=120;i++)d+='L'+pt(i/120.001).map(n=>n.toFixed(1)).join(' ');
  for(const x of[380,1620])s+=`<path d="M${x-8} 4h16V600h-16z" fill="#7a4f2c"/><path d="M${x+3} 4h5V600h-5z" fill="#553519"/><path d="M${x-13} 8q2-14 13-14t13 14z" fill="#fff"/>`;
@@ -412,10 +413,10 @@ const dreh=(x,y,a,cx=0,cy=0)=>{const c=Math.cos(a*rad),s=Math.sin(a*rad);return[
 const F=qa(svg,'.fig').sort((a,b)=>a.dataset.i-b.dataset.i).map((g,i)=>({g,i,c:FIGUREN[i],inst:S.inst[i],ev:[],next:0,bus:null,hop:-9,sw:-9,hands:null,old:null,look:0,
  body:q(g,'.body'),torso:q(g,'.torso'),head:q(g,'.head'),bom:q(g,'.bom'),lookG:q(g,'.look'),look2:q(g,'.look2'),iris:q(g,'.iris'),eyes:q(g,'.eyes'),mouth:q(g,'.mouth'),glas:q(g,'.glas'),bh:q(g,'.bh'),ears:qa(g,'.ear'),brow:q(g,'.brow'),sad:q(g,'.sad'),tr:qa(g,'.traene'),lg:qa(g,'.lg'),so:qa(g,'.so'),ho:qa(g,'.ho'),ls:qa(g,'.ls'),hip:q(g,'.hip'),shoes:qa(g,'.shoe'),ih:q(g,'.ih'),iv:q(g,'.iv'),arms:[q(g,'.vorn .arm'),q(g,'.hint .arm')].map(a=>['ao','as','at','ar','ac','st','cf'].map(k=>q(a,'.'+k))),armL:q(g,'.hint .arm'),hint:q(g,'.hint'),vorn:q(g,'.vorn'),hd:qa(g,'.hand'),nt:qa(g,'.notes path'),sch:q(g,'.sch')}));
 /* Bildausschnitt. Hochkant (Handy): näher an der Band, Ofen und Baum stehen vorne im Schnee. Dieselbe Bedingung wie im CSS */
-const hoch=matchMedia('(orientation:portrait) and (max-width:900px)'),sicht={l:0,r:2000,y:0,h:720},ofen={g:q(svg,'.ofen')},baum=q(svg,'#baum');q(svg,'#pizzen').before(baum,ofen.g);
+const hoch=matchMedia('(orientation:portrait) and (max-width:900px)'),sicht={l:0,r:2000,y:0,h:720},ofen={g:q(svg,'.ofen')},baum=q(svg,'#baum'),pizzabaum=q(svg,'#pizzabaum');q(svg,'#pizzen').before(baum,ofen.g);
 const rahmen=new ResizeObserver(()=>{const v=svg.clientWidth/(svg.clientHeight||1),H=hoch.matches,W=H?Math.max(760,880*v):2000,h=H?W/v:720,x=H?990-W/2:v*720<1110?52:0,mehr=H?Math.min(130,Math.max(0,h-905)*.5):0,y=H?885+mehr-h:0,halb=Math.min(W,v*h)/2;
  svg.setAttribute('viewBox',`${x} ${y} ${W} ${h}`);Object.assign(sicht,{l:x+W/2-halb,r:x+W/2+halb,y,h});
- Object.assign(ofen,H?{x:1275-mehr*.13,y:868+mehr,s:.85+mehr*.0014}:{x:1458,y:672,s:.86});ofen.g.setAttribute('transform',`translate(${ofen.x} ${ofen.y}) scale(${ofen.s})`);baum.setAttribute('transform',H?`translate(${668+mehr*.1} ${870+mehr}) scale(${.62+mehr*.0017}) translate(-395 -690)`:'')});rahmen.observe(svg.parentNode);
+ Object.assign(ofen,H?{x:1275-mehr*.13,y:868+mehr,s:.85+mehr*.0014}:{x:1458,y:672,s:.86});ofen.g.setAttribute('transform',`translate(${ofen.x} ${ofen.y}) scale(${ofen.s})`);baum.setAttribute('transform',H?`translate(${668+mehr*.1} ${870+mehr}) scale(${.5+mehr*.0015}) translate(-60 -668)`:'');pizzabaum.setAttribute('transform',H?'translate(735 428) scale(1.25)':'translate(1482 474) scale(1.26)')});rahmen.observe(svg.parentNode);
 const ecken=qa(svg,'.ecke'),bulbs=qa(svg,'.bulb'),flammen=qa(svg,'.flamme'),rauch=qa(svg,'.rauch'),glut=q(svg,'.glut'),flocken=qa(svg,'#schnee circle'),tiere=qa(svg,'.lauf,.steht').map(g=>({g,l:LAEUFER[qa(svg,'.lauf').indexOf(g)],t:q(g,'.tier'),f:+q(g,'.tier').dataset.f,bn:qa(g,'.bn'),hf:qa(g,'.hf'),hk:q(g,'.hk'),ohr:q(g,'.ohr'),w:q(g,'.wedel'),bod:q(g,'.bod'),tot:0}));
 const beine=(h,B)=>B.forEach((p,j)=>{h.bn[j].setAttribute('d',pf(...p));h.hf[j].setAttribute('d',`M${p[2][0].toFixed(1)} ${p[2][1].toFixed(1)}h1`);h.B=B});
 const STAND=[[[-38,-84],[-44,-46],[-38,-6]],[[34,-80],[36,-42],[34,-6]],[[-50,-88],[-58,-48],[-50,-6]],[[48,-84],[50,-42],[48,-6]]],LIEGT=[[[-38,-84],[-72,-82],[-104,-70]],[[34,-80],[66,-78],[96,-68]],[[-50,-86],[-84,-74],[-120,-64]],[[48,-82],[82,-72],[116,-63]]];
@@ -430,13 +431,13 @@ function nachbar(ev,b,L){if(!ev.length)return null;let i=ev.length-1;while(i>=0&
 const hebe=(ev,b,L,s)=>{const x=nachbar(ev,b,L);if(!x)return{h:.4};return{...x,h:Math.min(sm((b-x.p.a)*s/.17),sm((x.n.a-b)*s/.13))}};
 const zeiger={x:null,t:-9},peng={x:0,y:0,t:-9},pengG=q(svg,'#peng');
 /* Easter Egg: Hirsch anklicken, er fällt um. Die Musik stoppt, alle trauern, bis der Traktor ihn abgeholt hat */
-function schuss(h,x,y){if(h.tot)return;h.tot=wall();h.B0=h.B;h.g.classList.add('tot');q(h.g,'.auge').style.display='none';q(h.g,'.xx').style.display='';peng.x=x.toFixed(1);peng.y=(y-34).toFixed(1);peng.t=h.tot;blick.x=x;schlange.push(h);traurig=true;if(playing){const n=song().bar;weiter=Math.max(0,Math.floor(beat()/n)*n);stopp()}
+function schuss(h,x,y){if(h.tot)return;h.tot=wall();h.B0=h.B;h.g.classList.add('tot');q(h.g,'.auge').style.display='none';q(h.g,'.xx').style.display='';peng.x=x.toFixed(1);peng.y=(y-34).toFixed(1);peng.t=h.tot;blick.x=x;schlange.push(h);if(auto){autoAus();weiter=anfang()}traurig=true;if(playing){const n=song().bar;weiter=Math.max(0,Math.floor(beat()/n)*n);stopp()}
  audio();if(!ac)return;const knall=()=>{const t=ac.currentTime+.005,n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),o=ac.createOscillator(),k=ac.createGain();n.buffer=noise;f.type='lowpass';f.frequency.setValueAtTime(5200,t);f.frequency.exponentialRampToValueAtTime(320,t+.35);g.gain.setValueAtTime(.8,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);n.connect(f);f.connect(g);g.connect(master);n.start(t);n.stop(t+.55);o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(38,t+.16);k.gain.setValueAtTime(.8,t);k.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(k);k.connect(master);o.start(t);o.stop(t+.3)};
  ac.state==='running'?knall():ac.resume().then(knall).catch(()=>{})}
 
 /* Abholung: Der Traktor holt tote Hirsche der Reihe nach. Ist der letzte weg, spielt die Musik dort weiter, wo sie abbrach. */
 const schlange=[],blick={x:1000},trk=(()=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='traktor';g.innerHTML=traktor();return{g,h:null,u:0,rad:qa(g,'.rad'),puff:qa(g,'.puff'),seil:q(g,'.seil'),haken:q(g,'.haken'),gurte:q(g,'.gurte')}})();
-let weiter=null,motor=null;
+let weiter=null,motor=null,auto=true;
 function motorAn(){if(motor||!ac||ac.state!=='running'||document.hidden)return;const t=ac.currentTime,o=ac.createOscillator(),l=ac.createOscillator(),lg=ac.createGain(),am=ac.createGain(),f=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';o.frequency.value=58;l.type='triangle';l.frequency.value=11;lg.gain.value=.5;am.gain.value=.5;f.type='lowpass';f.frequency.value=420;g.gain.setValueAtTime(0,t);l.connect(lg);lg.connect(am.gain);o.connect(am);am.connect(f);f.connect(g);g.connect(master);o.start();l.start();motor={o,l,g}}
 function motorAus(){if(!motor)return;const{o,l,g}=motor,t=ac.currentTime;motor=null;g.gain.setTargetAtTime(0,t,.08);o.stop(t+.5);l.stop(t+.5)}
 function abholen(t,dt){
@@ -562,17 +563,21 @@ $('blas').onclick=()=>wahl(['gitarre','trommel','trompete','tenorhorn']);$('stub
 $('songs').onchange=ev=>{S.song=ev.target.value;b0=anfang();if(weiter!=null)weiter=b0;t0=now()+.08;F.forEach(plan);F.forEach(f=>f.next=b0);bild.b=0;zeige()};
 $('tempo').oninput=ev=>{anker(()=>S.tempo=+ev.target.value);zeige()};
 $('vol').oninput=ev=>{S.vol=+ev.target.value;vol();zeige()};
-async function start(ab){traurig=false;weiter=null;audio();if(ac&&ac.state!=='running')try{await Promise.race([ac.resume(),new Promise(r=>setTimeout(r,600))])}catch{}
+async function start(ab){autoAus();traurig=false;weiter=null;audio();if(ac&&ac.state!=='running')try{await Promise.race([ac.resume(),new Promise(r=>setTimeout(r,600))])}catch{}
  b0=ab??anfang();t0=now()+.12;playing=true;F.forEach(plan);F.forEach(f=>f.next=b0);vorlauf();knopf()}
+/* Sofortstart: Erlaubt der Browser Ton ohne Berührung, geht es gleich los, sonst beim ersten Tippen oder Tastendruck irgendwo */
+function autoAus(){auto=false;$('play').classList.remove('wartet')}
+function autostart(ev){if(!auto||document.hidden||ev?.target.closest?.('#play,.tier'))return;audio();ac?.resume().then(()=>{if(auto&&!document.hidden&&ac.state==='running')start()}).catch(()=>{})}
+for(const n of['pointerup','touchend','click','keydown'])document.addEventListener(n,autostart,true);
 function stopp(){playing=false;F.forEach(neuBus);knopf()}
 function knopf(){$('play').setAttribute('aria-pressed',playing);$('ptext').textContent=playing?'Musik anhalten':'Musik starten';$('picon').setAttribute('d',playing?'M4 3h6v18H4zM14 3h6v18h-6z':'M5 2l16 10L5 22z')}
 $('play').onclick=()=>playing?stopp():start();
-document.addEventListener('visibilitychange',()=>{if(document.hidden){motorAus();if(playing)stopp()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){motorAus();if(playing)stopp()}else autostart()});
 svg.addEventListener('pointermove',ev=>{const m=svg.getScreenCTM();zeiger.x=1000+((ev.clientX-m.e)/m.a-1000)/MASS;zeiger.t=wall()});
 svg.addEventListener('click',ev=>{const g=ev.target.closest('.fig');if(g)F[g.dataset.i].hop=wall();if(ev.target.closest('.ofen'))pizzaregen();const w=ev.target.closest('.tier');if(w){const m=svg.getScreenCTM();schuss(tiere.find(h=>h.t===w),(ev.clientX-m.e)/m.a,(ev.clientY-m.f)/m.d)}});
 
 function los(d){tiere.forEach(h=>beine(h,STAND));if(d&&d.v===2){for(const k of['song','inst','tempo','vol'])if(d[k]!=null)S[k]=d[k];$('einst').open=!!d.auf}F.forEach(f=>{instrument(f,S.inst[f.i]);f.sw=-9});F.forEach(plan);zeige();bild()}
-los();
+los();$('play').classList.add('wartet');autostart();
 }
 </script>
 </body>
