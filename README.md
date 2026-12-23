@@ -45,6 +45,7 @@ Reihenfolge von links nach rechts, gleich dem Index in `FIGUREN` und `S.inst`:
 - `SPIEL[instrument]` liefert für jeden Moment zwei Handpositionen. `gelenk()` berechnet daraus die Ellbogen.
 - Koordinaten: Die Szene ist 2000 × 720 groß. Jede Figur hat ihren Nullpunkt zwischen den Füßen, y zeigt nach unten, der Kopf liegt bei etwa y = -460.
 - `MASS` ist die Größe der Band im Bild (Zoom).
+- Der Christbaum mit den Pizzaecken ist `tanne(..., 1)` in der Gruppe `#baum`; Lage der Ecken in `ECKEN`. Am Handy ist er der Baum vorne links.
 - Am Handy im Hochformat setzt `rahmen` einen eigenen, engeren Bildausschnitt und stellt Ofen und Baum nach vorne. Das passende CSS steht unter „Handy hochkant“; beide nutzen dieselbe Bedingung.
 
 ## Häufige Änderungen
